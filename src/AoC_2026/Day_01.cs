@@ -11,24 +11,22 @@ public class Day_01 : BaseDay
 
     public override ValueTask<string> Solve_1()
     {
-        var frequencyGroups = _input
+        var result = _input
             .GroupBy(x => x)
             .OrderByDescending(g => g.Count())
-            .ToList();
-
-        var result = frequencyGroups[0].Key * frequencyGroups[1].Key * frequencyGroups[2].Key;
+            .Take(3)
+            .Aggregate(1, (acc, g) => acc * g.Key);
 
         return new(result.ToString());
     }
 
     public override ValueTask<string> Solve_2()
     {
-        var frequencyGroups = _input
+        var result = _input
             .GroupBy(x => x)
             .OrderBy(g => g.Count())
-            .ToList();
-
-        var result = frequencyGroups[0].Key * frequencyGroups[1].Key * frequencyGroups[2].Key;
+            .Take(3)
+            .Aggregate(1, (acc, g) => acc * g.Key);
 
         return new(result.ToString());
     }
