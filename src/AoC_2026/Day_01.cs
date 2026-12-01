@@ -12,10 +12,10 @@ public class Day_01 : BaseDay
     public override ValueTask<string> Solve_1()
     {
         var result = _input
-            .GroupBy(x => x)
-            .OrderByDescending(g => g.Count())
+            .CountBy(x => x)
+            .OrderByDescending(x => x.Value)
             .Take(3)
-            .Aggregate(1, (acc, g) => acc * g.Key);
+            .Aggregate(1, (acc, x) => acc * x.Key);
 
         return new(result.ToString());
     }
@@ -23,10 +23,10 @@ public class Day_01 : BaseDay
     public override ValueTask<string> Solve_2()
     {
         var result = _input
-            .GroupBy(x => x)
-            .OrderBy(g => g.Count())
+            .CountBy(x => x)
+            .OrderBy(x => x.Value)
             .Take(3)
-            .Aggregate(1, (acc, g) => acc * g.Key);
+            .Aggregate(1, (acc, x) => acc * x.Key);
 
         return new(result.ToString());
     }
