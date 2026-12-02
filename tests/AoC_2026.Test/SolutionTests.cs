@@ -7,6 +7,7 @@ namespace AoC_2026.Test;
 public static class SolutionTests
 {
     [TestCase(typeof(Day_01), "183804900", "205555632")]
+    [TestCase(typeof(Day_02), "3716", "6217")]
     public static async Task Test(Type type, string sol1, string sol2)
     {
         if (Activator.CreateInstance(type) is BaseProblem instance)
