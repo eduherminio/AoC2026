@@ -32,18 +32,12 @@ public class Day_02 : BaseDay
             .ToList();
 
         // Always bl...red, always red!
-        foreach (var ch in sortedInput.Last())
-        {
-            newInput.Append(ch);
-        }
+        newInput.Append(sortedInput.Last().Key, sortedInput.Last().Count());
 
         // sortedInput.Count instead of Sequence.Length due to potentially missing colors
         foreach (var col in sortedInput.Take((sortedInput.Count - 1)))
         {
-            foreach (var ch in col)
-            {
-                newInput.Append(ch);
-            }
+            newInput.Append(col.Key, col.Count());
         }
 
         var result = CalculateDistance(newInput.ToString());
