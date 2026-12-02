@@ -28,14 +28,10 @@ public class Day_02 : BaseDay
 
         var sortedInput = _input
             .GroupBy(ch => ch)
-            .OrderByDescending(g => Sequence.IndexOf(g.Key))
-            .ToList();
-
-        // Always bl...red, always red!
-        newInput.Append(sortedInput.Last().Key, sortedInput.Last().Count());
+            .OrderBy(g => (SequenceLength - Sequence.IndexOf(g.Key)) % SequenceLength);
 
         // sortedInput.Count instead of Sequence.Length due to potentially missing colors
-        foreach (var col in sortedInput.Take((sortedInput.Count - 1)))
+        foreach (var col in sortedInput)
         {
             newInput.Append(col.Key, col.Count());
         }
